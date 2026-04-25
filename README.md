@@ -1,99 +1,109 @@
-# Synthwave — Hermes Dashboard Theme
+# Synthwave — Hermes Dashboard Theme + Plugins
 
-A retro-futuristic neon theme for the [Hermes Agent](https://hermes-agent.nousresearch.com/) web dashboard. Inspired by 80s synthwave aesthetics — electric pink and cyan on deep violet.
+A retro-futuristic neon theme for the [Hermes Agent](https://hermes-agent.nousresearch.com/) web dashboard, with two companion plugins: a **vertical sidebar navigation** and a comprehensive **session analytics dashboard**.
 
-![Status Page](screenshots/status.png)
+![Overview](screenshots/overview-insights.png)
 
-## Features
+## What's Included
 
-- **Deep violet canvas** (`#0b0015`) with warm pink glow vignette
-- **Electric pink** (`#ff2975`) primary accent — headings, links, active states
-- **Cyan** (`#00f0ff`) secondary accent — data highlights, focus rings, code blocks
-- **Exo 2** display font — geometric, futuristic, highly legible
-- **JetBrains Mono** for code — clean monospace with ligatures
-- **Neon glow effects** on buttons, badges, inputs, and active navigation
-- **Subtle scanline overlay** for authentic retro CRT feel
-- **Gradient horizon** at bottom of viewport for depth
-- **Custom scrollbar** styling matching the pink accent
-- **Theme-aware** — works with all built-in dashboard pages and plugins
+### 1. Synthwave Theme (`synthwave.yaml`)
+- **Deep violet canvas** (`#0b0015`) with animated mesh gradient blobs (80–120px blur)
+- **Electric pink** (`#ff2975`) primary + **Cyan** (`#00f0ff`) accent
+- **Exo 2** + **JetBrains Mono** typography
+- **Cockpit layout** with sidebar navigation (hides top nav tabs)
+- Glassmorphism cards, neon glow on focus/hover, subtle scanlines
+- Custom scrollbar, selection color, badge glow effects
+- WCAG AA compliant contrast ratios
+
+### 2. Synthwave Nav Plugin (`synthwave-nav/`)
+Replaces the horizontal top nav with a clean vertical sidebar menu:
+- All dashboard pages listed with Lucide icons
+- Active state indicator (pink left bar + glow)
+- Auto-detects plugin tabs
+- Hides the built-in Strike Freedom cockpit sidebar
+- Brand header with "SYNTHWAVE / HERMES AGENT"
+
+### 3. Hermes Analytics Plugin (`hermes-analytics-plugin/`)
+Full-featured analytics dashboard with 4 tabs:
+
+**Overview** — Stats cards, GitHub-style activity heatmap, model usage donut, source breakdown, hourly distribution
+
+**Token Usage** — Daily token timeline (input/output/reasoning), model token breakdown bars
+
+**Costs** — Cost timeline, cost-per-model donut
+
+**Sessions** — Table of 50 recent sessions with metadata
+
+Backend API queries `state.db` directly — real data, zero external dependencies, pure SVG charts.
 
 ## Screenshots
 
-### Status
+### Status Page with Sidebar Nav
 ![Status](screenshots/status.png)
 
-### Sessions
-![Sessions](screenshots/sessions.png)
+### Analytics Overview
+![Analytics Overview](screenshots/overview-insights.png)
 
-### Analytics
-![Analytics](screenshots/analytics.png)
+### Token Usage
+![Token Usage](screenshots/token-usage.png)
 
-### Logs
-![Logs](screenshots/logs.png)
-
-### Config
-![Config](screenshots/config.png)
-
-### Skills
-![Skills](screenshots/skills.png)
+### Sessions Table
+![Sessions](screenshots/sessions-table.png)
 
 ## Installation
 
 ```bash
-# Copy the theme file to Hermes dashboard themes directory
-mkdir -p ~/.hermes/dashboard-themes
+# 1. Install the theme
 cp synthwave.yaml ~/.hermes/dashboard-themes/
 
-# Force a rescan (no restart needed)
+# 2. Install the sidebar nav plugin
+cp -r synthwave-nav ~/.hermes/plugins/
+
+# 3. Install the analytics plugin
+cp -r hermes-analytics-plugin ~/.hermes/plugins/hermes-analytics
+
+# 4. Rescan plugins (API routes need dashboard restart)
 curl http://127.0.0.1:9119/api/dashboard/plugins/rescan
+sudo systemctl restart hermes-dashboard  # or: hermes dashboard
+
+# 5. Activate the theme
+# Open dashboard → click theme switcher → select "Synthwave"
 ```
 
-Then open the dashboard, click the theme switcher (palette icon in the header), and select **Synthwave**.
+## Directory Structure
 
-## Theme Specification
+```
+.
+├── synthwave.yaml                     # Theme definition
+├── synthwave-nav/                     # Sidebar navigation plugin
+│   └── dashboard/
+│       ├── manifest.json
+│       └── dist/
+│           ├── index.js
+│           └── style.css
+├── hermes-analytics-plugin/           # Analytics dashboard plugin
+│   └── dashboard/
+│       ├── manifest.json
+│       ├── plugin_api.py              # Backend API (FastAPI)
+│       └── dist/
+│           ├── index.js               # Frontend UI (IIFE)
+│           └── style.css
+└── screenshots/
+```
 
-| Property | Value |
-|----------|-------|
-| Background | `#0b0015` (deep violet-black) |
-| Midground (primary text/accent) | `#ff2975` (electric pink) |
-| Foreground (highlight layer) | `#00f0ff` at 8% alpha (subtle cyan) |
-| Warm Glow | `rgba(255, 41, 117, 0.28)` |
-| Noise Opacity | `0.5` |
-| Font Sans | Exo 2 |
-| Font Mono | JetBrains Mono |
-| Base Size | 14px |
-| Layout Radius | 0.5rem |
-| Density | comfortable |
-| Layout Variant | standard |
+## Technical Highlights
 
-### Color Overrides
+- **Zero dependencies** — No npm, no bundler, no chart libraries. Pure JS + SVG
+- **Theme-aware** — All plugins use CSS custom properties from the active theme
+- **Real data** — Analytics queries `state.db` directly via SQLite
+- **Responsive** — Grid layouts adapt to screen sizes
+- **Modern mesh gradient** — 4 animated blobs with 80–120px blur
+- **WCAG AA** — All text meets 4.5:1 contrast minimum
 
-| Token | Color | Purpose |
-|-------|-------|---------|
-| `primary` | `#ff2975` | Electric pink — buttons, links |
-| `accent` | `#00f0ff` | Cyan — data, focus rings |
-| `success` | `#00ff88` | Neon green — success states |
-| `warning` | `#ffb800` | Amber — warnings |
-| `destructive` | `#ff3860` | Hot pink-red — errors, destructive actions |
-| `border` | `rgba(255, 41, 117, 0.2)` | Subtle pink borders |
+## Requirements
 
-### Custom CSS Effects
-
-- **Scanline overlay** — subtle repeating gradient creating CRT scanline effect
-- **Horizon gradient** — bottom 35% of viewport fades pink-to-violet for depth
-- **Neon input focus** — pink glow shadow on focused form elements
-- **Button hover glow** — pink neon aura on primary button hover
-- **Badge text-shadow** — glowing text on status badges
-- **Custom scrollbar** — pink-on-violet scrollbar styling
-- **Code block glow** — cyan border glow on `<pre>` and `<code>` elements
-- **Selection color** — pink selection highlight
-
-## Compatibility
-
-- Hermes Agent v0.11.0+
-- Requires dashboard theme support (introduced in v0.11)
-- Works with all built-in pages: Status, Sessions, Analytics, Logs, Cron, Skills, Config, Keys
-- Compatible with dashboard plugins (SDK components inherit theme colors)
+- Hermes Agent v0.11.0+ (dashboard plugin & theme system)
+- Python 3.10+ (analytics backend)
 
 ## License
 

@@ -1,0 +1,14 @@
+{
+  "name": "hermes-analytics",
+  "label": "Insights",
+  "description": "Session analytics dashboard — activity heatmap, model usage, token trends, cost tracking",
+  "icon": "BarChart3",
+  "version": "1.0.0",
+  "tab": {
+    "path": "/insights",
+    "position": "after:skills"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

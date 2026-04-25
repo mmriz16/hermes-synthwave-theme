@@ -2,11 +2,14 @@
 #
 # A retro-futuristic neon theme inspired by 80s synthwave aesthetics.
 # Deep violet/indigo canvas with electric pink, cyan, and warm amber
-# accents. Features glow effects, gradient chrome, and a subtle grid
-# overlay that evokes the classic retrowave horizon.
+# accents. Features animated mesh gradient background, glow effects,
+# cockpit sidebar layout with vertical navigation, and WCAG AA
+# compliant contrast ratios.
 #
 # Install:
 #   cp synthwave.yaml ~/.hermes/dashboard-themes/
+#   # Optionally install the sidebar nav plugin:
+#   cp -r synthwave-nav ~/.hermes/plugins/
 #   # Refresh dashboard → pick "Synthwave" from the theme switcher.
 
 name: synthwave
@@ -14,6 +17,8 @@ label: "Synthwave"
 description: "Retro-futuristic neon — electric pink & cyan on deep violet"
 
 # ------- palette (3-layer) -------
+# WCAG AA compliance: all foreground colors achieve ≥4.5:1 contrast
+# against #0b0015 background.
 palette:
   background:
     hex: "#0b0015"
@@ -24,8 +29,8 @@ palette:
   foreground:
     hex: "#00f0ff"
     alpha: 0.08
-  warmGlow: "rgba(255, 41, 117, 0.28)"
-  noiseOpacity: 0.5
+  warmGlow: "rgba(255, 41, 117, 0.22)"
+  noiseOpacity: 0.25
 
 # ------- typography -------
 typography:
@@ -42,29 +47,32 @@ layout:
   radius: "0.5rem"
   density: comfortable
 
-layoutVariant: standard
+# Cockpit variant enables a 260px sidebar rail populated by plugins
+# via the "sidebar" shell slot.
+layoutVariant: cockpit
 
 # ------- assets -------
 assets:
-  bg: "linear-gradient(180deg, #0b0015 0%, #1a0030 40%, #0d0628 70%, #0b0015 100%)"
+  bg: "none"
 
 # ------- component chrome -------
 componentStyles:
   card:
-    background: "linear-gradient(180deg, rgba(22, 5, 48, 0.82) 0%, rgba(11, 0, 21, 0.90) 100%)"
-    boxShadow: "inset 0 0 0 1px rgba(255, 41, 117, 0.18), 0 0 20px -8px rgba(255, 41, 117, 0.25)"
+    background: "linear-gradient(180deg, rgba(22, 5, 48, 0.72) 0%, rgba(11, 0, 21, 0.82) 100%)"
+    boxShadow: "inset 0 0 0 1px rgba(255, 41, 117, 0.14), 0 0 24px -10px rgba(255, 41, 117, 0.2)"
   header:
-    background: "linear-gradient(180deg, rgba(18, 2, 42, 0.95) 0%, rgba(11, 0, 21, 0.92) 100%)"
+    background: "linear-gradient(180deg, rgba(14, 2, 32, 0.88) 0%, rgba(11, 0, 21, 0.82) 100%)"
   tab:
     clipPath: "none"
-  sidebar: {}
+  sidebar:
+    background: "linear-gradient(180deg, rgba(12, 2, 28, 0.90) 0%, rgba(8, 0, 18, 0.95) 100%)"
   backdrop:
     backgroundSize: "cover"
     backgroundPosition: "center"
-    fillerOpacity: "1"
+    fillerOpacity: "0"
     fillerBlendMode: "normal"
   footer:
-    background: "rgba(11, 0, 21, 0.85)"
+    background: "rgba(11, 0, 21, 0.80)"
 
 # ------- color overrides -------
 colorOverrides:
@@ -73,71 +81,171 @@ colorOverrides:
   accent: "#00f0ff"
   accentForeground: "#0b0015"
   ring: "#ff2975"
-  success: "#00ff88"
-  warning: "#ffb800"
-  destructive: "#ff3860"
-  border: "rgba(255, 41, 117, 0.2)"
-  muted: "rgba(30, 10, 60, 0.6)"
-  mutedForeground: "rgba(200, 160, 220, 0.7)"
+  success: "#2ee89a"
+  warning: "#ffc233"
+  destructive: "#ff4070"
+  border: "rgba(255, 41, 117, 0.18)"
+  muted: "rgba(24, 8, 48, 0.6)"
+  mutedForeground: "#c4a8d8"
 
 # ------- customCSS -------
 customCSS: |
   /* ══════════════════════════════════════════════════════════
      SYNTHWAVE — custom CSS layer
+     Modern mesh gradient + neon effects + WCAG optimized
      ══════════════════════════════════════════════════════════ */
 
-  /* ---- Horizon grid overlay (bottom gradient) ---- */
-  body::after {
-    content: "";
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      linear-gradient(
-        to top,
-        rgba(255, 41, 117, 0.06) 0%,
-        rgba(0, 240, 255, 0.02) 40%,
-        transparent 100%
-      );
-    mask-image: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  /* ---- Fix: ensure full viewport coverage, no whitespace ---- */
+  html, body {
+    min-height: 100vh;
+    background: #0b0015;
   }
 
-  /* ---- Subtle scanlines ---- */
-  body::before {
+  #root, #__next, [data-hermes-root] {
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Force main content to fill available space */
+  main, [role="main"] {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* ---- Animated Mesh Gradient Background ---- */
+  @keyframes meshDrift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(8%, -6%) scale(1.05); }
+    66% { transform: translate(-6%, 8%) scale(0.97); }
+  }
+
+  @keyframes meshDrift2 {
+    0%, 100% { transform: translate(0, 0) scale(1.02); }
+    33% { transform: translate(-10%, 5%) scale(0.96); }
+    66% { transform: translate(6%, -8%) scale(1.06); }
+  }
+
+  @keyframes meshDrift3 {
+    0%, 100% { transform: translate(0, 0) scale(0.98); }
+    50% { transform: translate(10%, 8%) scale(1.04); }
+  }
+
+  /* Mesh blob 1: Deep magenta/rose — top-left */
+  [data-layout-variant="cockpit"]::before {
     content: "";
     position: fixed;
-    inset: 0;
+    width: 90vmax;
+    height: 90vmax;
+    top: -30%;
+    left: -20%;
+    z-index: 0;
+    background: radial-gradient(circle,
+      rgba(180, 30, 90, 0.18) 0%,
+      rgba(140, 20, 70, 0.08) 35%,
+      transparent 65%);
+    animation: meshDrift1 24s ease-in-out infinite;
     pointer-events: none;
-    z-index: 99;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 41, 117, 0.018) 3px,
-      rgba(255, 41, 117, 0.018) 4px
-    );
-    mix-blend-mode: screen;
+    will-change: transform;
+    filter: blur(80px);
+  }
+
+  /* Mesh blob 2: Deep teal/blue — bottom-right */
+  [data-layout-variant="cockpit"]::after {
+    content: "";
+    position: fixed;
+    width: 85vmax;
+    height: 85vmax;
+    bottom: -25%;
+    right: -20%;
+    z-index: 0;
+    background: radial-gradient(circle,
+      rgba(0, 120, 160, 0.14) 0%,
+      rgba(0, 80, 130, 0.06) 35%,
+      transparent 65%);
+    animation: meshDrift2 28s ease-in-out infinite;
+    pointer-events: none;
+    will-change: transform;
+    filter: blur(90px);
+  }
+
+  /* Mesh blob 3: Soft violet — center, slow orbit */
+  body::before {
+    content: "" !important;
+    position: fixed !important;
+    width: 70vmax !important;
+    height: 70vmax !important;
+    top: 15% !important;
+    left: 25% !important;
+    z-index: 0 !important;
+    background: radial-gradient(circle,
+      rgba(90, 30, 160, 0.12) 0%,
+      rgba(60, 20, 120, 0.04) 40%,
+      transparent 65%) !important;
+    animation: meshDrift3 32s ease-in-out infinite !important;
+    pointer-events: none !important;
+    will-change: transform !important;
+    filter: blur(100px) !important;
+    mix-blend-mode: screen !important;
+  }
+
+  /* Mesh blob 4: Warm accent — subtle floating */
+  body::after {
+    content: "" !important;
+    position: fixed !important;
+    width: 50vmax !important;
+    height: 50vmax !important;
+    bottom: 5% !important;
+    left: 5% !important;
+    z-index: 0 !important;
+    background: radial-gradient(circle,
+      rgba(200, 120, 40, 0.06) 0%,
+      transparent 55%) !important;
+    animation: meshDrift1 36s ease-in-out infinite reverse !important;
+    pointer-events: none !important;
+    will-change: transform !important;
+    filter: blur(120px) !important;
+    mix-blend-mode: screen !important;
+  }
+
+  /* ---- Hide horizontal nav tabs (sidebar plugin handles nav) ---- */
+  /* The nav tabs are inside: header > div > div.overflow-x-auto */
+  header .overflow-x-auto {
+    display: none !important;
+  }
+
+  /* Restyle header as slim top bar */
+  header {
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid rgba(255, 41, 117, 0.1);
+  }
+
+  /* ---- Sidebar styling ---- */
+  [data-layout-variant="cockpit"] aside {
+    border-right: 1px solid rgba(255, 41, 117, 0.12);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  }
+
+  /* Hide the strike-freedom-cockpit sidebar content */
+  aside > div:not(.sw-nav-root) {
+    display: none !important;
   }
 
   /* ---- Neon glow on focused inputs ---- */
   input:focus, textarea:focus, select:focus,
   [role="combobox"]:focus {
-    box-shadow: 0 0 0 2px rgba(255, 41, 117, 0.35),
-                0 0 16px -4px rgba(255, 41, 117, 0.4) !important;
+    box-shadow: 0 0 0 2px rgba(255, 41, 117, 0.3),
+                0 0 20px -4px rgba(255, 41, 117, 0.3) !important;
   }
 
   /* ---- Primary buttons neon glow ---- */
   button[data-slot="button"]:not([data-variant]) {
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
   }
   button[data-slot="button"]:not([data-variant]):hover {
-    box-shadow: 0 0 20px -4px rgba(255, 41, 117, 0.5),
-                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 24px -4px rgba(255, 41, 117, 0.4),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
   /* ---- Badge glow ---- */
@@ -147,43 +255,42 @@ customCSS: |
 
   /* ---- Scrollbar styling ---- */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(11, 0, 21, 0.4);
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 41, 117, 0.3);
+    background: rgba(255, 41, 117, 0.25);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 41, 117, 0.5);
+    background: rgba(255, 41, 117, 0.45);
   }
 
   /* ---- Code block neon border ---- */
   pre, code {
-    border-color: rgba(0, 240, 255, 0.15) !important;
+    border-color: rgba(0, 240, 255, 0.12) !important;
   }
   pre {
-    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.1),
-                0 0 12px -6px rgba(0, 240, 255, 0.2);
+    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.08),
+                0 0 16px -8px rgba(0, 240, 255, 0.15);
   }
 
-  /* ---- Navigation tab active glow ---- */
-  nav a[data-active="true"],
-  nav a.active,
-  [data-state="active"] {
-    text-shadow: 0 0 10px rgba(255, 41, 117, 0.5);
-  }
-
-  /* ---- Table row hover glow ---- */
+  /* ---- Table row hover ---- */
   tr:hover td {
-    background: rgba(255, 41, 117, 0.04);
+    background: rgba(255, 41, 117, 0.03);
   }
 
   /* ---- Selection color ---- */
   ::selection {
-    background: rgba(255, 41, 117, 0.35);
+    background: rgba(255, 41, 117, 0.3);
     color: #ffffff;
+  }
+
+  /* ---- Card glassmorphism ---- */
+  [data-slot="card"] {
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
   }
