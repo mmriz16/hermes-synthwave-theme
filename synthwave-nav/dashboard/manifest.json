@@ -1,0 +1,12 @@
+{
+  "name": "synthwave-nav",
+  "label": "Synthwave Nav",
+  "description": "Vertical sidebar navigation for the Synthwave theme — replaces horizontal nav tabs",
+  "icon": "Menu",
+  "version": "1.0.0",
+  "tab": {
+    "hidden": true
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css"
+}

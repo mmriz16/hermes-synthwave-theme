@@ -1,0 +1,435 @@
+/* ═══════════════════════════════════════════════════════════════
+   Hermes Analytics Plugin — Dashboard Styles
+   Theme-aware via CSS variables from the active dashboard theme
+   ═══════════════════════════════════════════════════════════════ */
+
+.hermes-analytics-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+/* ── Header ── */
+.hermes-analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hermes-analytics-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-foreground, #e2e8f0);
+  margin: 0 0 0.15rem;
+}
+
+/* ── Tabs ── */
+.hermes-analytics-tab-bar {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--color-muted, rgba(30, 40, 60, 0.5));
+  border-radius: var(--radius, 0.5rem);
+  padding: 3px;
+}
+
+.hermes-analytics-tab-btn {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: none;
+  border-radius: calc(var(--radius, 0.5rem) - 2px);
+  background: transparent;
+  color: var(--color-muted-foreground, #94a3b8);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.hermes-analytics-tab-btn:hover {
+  color: var(--color-foreground, #e2e8f0);
+  background: var(--color-accent, rgba(50, 60, 80, 0.4));
+}
+
+.hermes-analytics-tab-active {
+  background: var(--color-card, rgba(20, 30, 50, 0.8)) !important;
+  color: var(--color-foreground, #e2e8f0) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Grid layouts ── */
+.hermes-analytics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hermes-analytics-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.hermes-analytics-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .hermes-analytics-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hermes-analytics-full-width {
+  width: 100%;
+}
+
+/* ── Stat Cards ── */
+.hermes-analytics-stat-card {
+  background: var(--color-card, rgba(20, 30, 50, 0.7));
+  border: 1px solid var(--color-border, rgba(100, 120, 150, 0.2));
+  border-radius: var(--radius, 0.5rem);
+  padding: 1rem 1.15rem;
+  transition: border-color 0.15s ease;
+}
+
+.hermes-analytics-stat-card:hover {
+  border-color: var(--color-ring, rgba(100, 150, 200, 0.4));
+}
+
+.hermes-analytics-stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.hermes-analytics-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-foreground, #e2e8f0);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.hermes-analytics-stat-sub {
+  font-size: 0.6875rem;
+  color: var(--color-muted-foreground, #94a3b8);
+  margin-top: 0.2rem;
+}
+
+/* ── Heatmap ── */
+.hermes-analytics-heatmap-container {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.hermes-analytics-heatmap-svg {
+  display: block;
+}
+
+.hermes-analytics-heatmap-cell {
+  transition: opacity 0.15s ease;
+  cursor: crosshair;
+}
+
+.hermes-analytics-heatmap-cell:hover {
+  stroke: var(--color-foreground, #e2e8f0);
+  stroke-width: 1;
+}
+
+.hermes-analytics-heatmap-l0 {
+  fill: var(--color-muted, rgba(30, 40, 60, 0.4));
+}
+
+.hermes-analytics-heatmap-l1 {
+  fill: var(--color-primary, #14b8a6);
+  opacity: 0.3;
+}
+
+.hermes-analytics-heatmap-l2 {
+  fill: var(--color-primary, #14b8a6);
+  opacity: 0.5;
+}
+
+.hermes-analytics-heatmap-l3 {
+  fill: var(--color-primary, #14b8a6);
+  opacity: 0.75;
+}
+
+.hermes-analytics-heatmap-l4 {
+  fill: var(--color-primary, #14b8a6);
+  opacity: 1;
+}
+
+.hermes-analytics-heatmap-label {
+  font-size: 9px;
+  fill: var(--color-muted-foreground, #94a3b8);
+  font-family: inherit;
+}
+
+.hermes-analytics-tooltip {
+  background: var(--color-popover, #1e293b);
+  color: var(--color-popover-foreground, #e2e8f0);
+  border: 1px solid var(--color-border, rgba(100, 120, 150, 0.3));
+  border-radius: calc(var(--radius, 0.5rem) - 2px);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Donut Chart ── */
+.hermes-analytics-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hermes-analytics-donut-segment {
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.hermes-analytics-donut-segment:hover {
+  opacity: 1 !important;
+  filter: brightness(1.15);
+}
+
+.hermes-analytics-donut-center-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  fill: var(--color-foreground, #e2e8f0);
+  font-variant-numeric: tabular-nums;
+}
+
+.hermes-analytics-donut-center-label {
+  font-size: 0.625rem;
+  fill: var(--color-muted-foreground, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hermes-analytics-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+/* ── Legend ── */
+.hermes-analytics-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground, #94a3b8);
+}
+
+.hermes-analytics-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.hermes-analytics-legend-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
+.hermes-analytics-legend-value {
+  color: var(--color-foreground, #e2e8f0);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ── Line/Area Chart ── */
+.hermes-analytics-chart-svg {
+  display: block;
+}
+
+.hermes-analytics-chart-grid {
+  stroke: var(--color-border, rgba(100, 120, 150, 0.15));
+  stroke-width: 0.5;
+}
+
+.hermes-analytics-chart-axis-label {
+  font-size: 9px;
+  fill: var(--color-muted-foreground, #94a3b8);
+  font-family: inherit;
+}
+
+.hermes-analytics-chart-line {
+  vector-effect: non-scaling-stroke;
+}
+
+.hermes-analytics-chart-legend {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0 0 3.5rem;
+}
+
+/* ── Bar Chart ── */
+.hermes-analytics-bar {
+  transition: opacity 0.15s ease;
+}
+
+.hermes-analytics-bar:hover {
+  opacity: 1 !important;
+  filter: brightness(1.2);
+}
+
+/* ── Model Breakdown ── */
+.hermes-analytics-model-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.hermes-analytics-model-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hermes-analytics-model-info {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 200px;
+  max-width: 200px;
+}
+
+.hermes-analytics-model-name {
+  font-size: 0.8125rem;
+  color: var(--color-foreground, #e2e8f0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hermes-analytics-model-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: var(--color-muted, rgba(30, 40, 60, 0.4));
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hermes-analytics-model-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.hermes-analytics-model-pct {
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground, #94a3b8);
+  min-width: 100px;
+  text-align: right;
+}
+
+/* ── Sessions Table ── */
+.hermes-analytics-table-wrap {
+  overflow-x: auto;
+}
+
+.hermes-analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.hermes-analytics-table th {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-muted-foreground, #94a3b8);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--color-border, rgba(100, 120, 150, 0.2));
+  white-space: nowrap;
+}
+
+.hermes-analytics-table td {
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--color-border, rgba(100, 120, 150, 0.1));
+  color: var(--color-foreground, #e2e8f0);
+}
+
+.hermes-analytics-table tbody tr:hover {
+  background: var(--color-accent, rgba(50, 60, 80, 0.2));
+}
+
+.hermes-analytics-session-title {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.hermes-analytics-model-cell {
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground, #94a3b8);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hermes-analytics-time-cell {
+  white-space: nowrap;
+  color: var(--color-muted-foreground, #94a3b8);
+}
+
+/* ── Loading ── */
+.hermes-analytics-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+.hermes-analytics-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-muted, rgba(30, 40, 60, 0.5));
+  border-top-color: var(--color-primary, #14b8a6);
+  border-radius: 50%;
+  animation: hermes-analytics-spin 0.8s linear infinite;
+}
+
+@keyframes hermes-analytics-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Utility ── */
+.text-right {
+  text-align: right;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
